@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños Mamá</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style id="app-style">
+    :root {
+      --background-color: #f8e9fc;
+      --envelope-color: #ffd1dc;
+      --envelope-flap-color: #ffb6c1;
+      --envelope-border: #e0a8b6;
+      --letter-color: #ffffff;
+      --text-color: #6b4f73;
+      --accent-color: #ff85a2;
+      --shadow-color: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--background-color);
+      background-image: radial-gradient(circle, #fdf1ff 20%, var(--background-color) 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: var(--text-color);
+    }
+
+    .container {
+      position: relative;
+      width: 90%;
+      max-width: 500px;
+      height: 80vh;
+      max-height: 600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      perspective: 1500px;
+    }
+
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 0;
+      padding-bottom: 62.5%; /* Ratio for envelope */
+      transform-style: preserve-3d;
+      transition: transform 1s ease-in-out;
+    }
+
+    .envelope-base {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: var(--envelope-color);
+      border: 2px solid var(--envelope-border);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px var(--shadow-color);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--envelope-flap-color);
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      transform-origin: top;
+      transition: transform 1s ease-in-out;
+      border: 2px solid var(--envelope-border);
+      border-radius: 10px 10px 0 0;
+      z-index: 10;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+      z-index: 11;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      color: white;
+      font-size: 24px;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .envelope-seal::after {
+      content: "❤";
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-open .envelope-seal {
+      opacity: 0;
+    }
+
+    .letter {
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      width: 80%;
+      height: 80%;
+      background-color: var(--letter-color);
+      border-radius: 8px;
+      box-shadow: 0 5px 15px var(--shadow-color);
+      padding: 2rem;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 1s ease-out, opacity 1s ease-out;
+      z-index: 5;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .envelope-open .letter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .letter-content {
+      text-align: center;
+    }
+
+    .letter-content h1 {
+      font-family: 'Dancing Script', cursive;
+      color: var(--accent-color);
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .letter-signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      margin-top: 2rem;
+      color: var(--accent-color);
+    }
+
+    .restart-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      opacity: 0;
+    }
+
+    .restart-btn:hover {
+      background-color: #ff6b8e;
+      transform: translateY(-2px);
+    }
+
+    .active .restart-btn {
+      opacity: 1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .container {
+        height: 70vh;
+      }
+      
+      .letter-content h1 {
+        font-size: 2rem;
+      }
+
+      .letter-content p {
+        font-size: 0.9rem;
+      }
+
+      .envelope-seal {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        height: 60vh;
+      }
+      
+      .letter-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .letter {
+        padding: 1.5rem;
+      }
+
+      .envelope-seal {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+    }
+
+    /* Background decoration */
+    .decoration {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .flower1 {
+      top: 10%;
+      left: 5%;
+      font-size: 2.5rem;
+      color: #ffa9c7;
+      opacity: 0.7;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .flower2 {
+      bottom: 15%;
+      right: 10%;
+      font-size: 3rem;
+      color: #d4a5ff;
+      opacity: 0.7;
+      animation: float 7s ease-in-out infinite reverse;
+    }
+
+    .flower3 {
+      top: 70%;
+      left: 8%;
+      font-size: 2rem;
+      color: #a5c8ff;
+      opacity: 0.7;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .flower4 {
+      top: 20%;
+      right: 5%;
+      font-size: 2.2rem;
+      color: #ffd4a5;
+      opacity: 0.7;
+      animation: float 9s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0);
+      }
+      50% {
+        transform: translateY(-15px) rotate(5deg);
+      }
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative elements -->
+  <div class="decoration flower1">🌸</div>
+  <div class="decoration flower2">🌷</div>
+  <div class="decoration flower3">🌼</div>
+  <div class="decoration flower4">🌺</div>
+
+  <div class="container">
+    <div class="envelope-wrapper">
+      <div class="envelope">
+        <div class="envelope-base"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal"></div>
+        <div class="letter">
+          <div class="letter-content">
+            <h1>¡Feliz Cumpleaños Mamá!</h1>
+            <p>Se que este regalo no es el que esperabas realmente</p>
+            <p>no pude dedicarle tanto tiempo como me hubiera gustado</p>
+            <p>mucho menos iguala al tiempo que siempre nos dedicas</p>
+            <p>pero espero que este pequeño gesto minimo te guste un poquito y te alegre el corazon</p>
+            <p>Te quiero mucho aunque no lo diga</p>
+            <div class="letter-signature">Con amor,<br>Tu hijo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="restart-btn hidden">Volver a ver</button>
+
+  <script id="app-script">
+    // Edit the message text here
+    const MESSAGE = {
+      title: "¡Feliz Cumpleaños Mamá!",
+      greeting: "Querida mamá,",
+      paragraphs: [
+        "Se que este regalo no es el que esperabas realmente",
+        "no pude dedicarle tanto tiempo como me hubiera gustado",
+        "mucho menos iguala al tiempo que siempre nos dedicas",
+        "pero espero que este pequeño gesto minimo te guste un poquito y te alegre el corazon",
+        "Te quiero mucho aunque no lo diga",
+      ],
+      signature: "Con amor,<br>Tu hijo"
+    };
+
+    // Update the letter content with the message
+    function updateLetterContent() {
+      const letterContent = document.querySelector('.letter-content');
+      letterContent.innerHTML = `
+        <h1>${MESSAGE.title}</h1>
+        <p>${MESSAGE.greeting}</p>
+        ${MESSAGE.paragraphs.map(p => `<p>${p}</p>`).join('')}
+        <div class="letter-signature">${MESSAGE.signature}</div>
+      `;
+    }
+
+    // Initial call to update the letter content
+    updateLetterContent();
+
+    // Animation sequence
+    document.addEventListener('DOMContentLoaded', function() {
+      const envelope = document.querySelector('.envelope');
+      const restartBtn = document.querySelector('.restart-btn');
+
+      // Start animation after a short delay
+      setTimeout(openEnvelope, 1000);
+
+      function openEnvelope() {
+        // Add class to trigger the envelope opening animation
+        envelope.classList.add('envelope-open');
+        
+        // Show the restart button after animation completes
+        setTimeout(() => {
+          document.body.classList.add('active');
+          restartBtn.classList.remove('hidden');
+        }, 2000);
+      }
+
+      // Restart button event listener
+      restartBtn.addEventListener('click', function() {
+        // Reset the animations
+        envelope.classList.remove('envelope-open');
+        document.body.classList.remove('active');
+        restartBtn.classList.add('hidden');
+        
+        // Restart the animation sequence after a short delay
+        setTimeout(openEnvelope, 1000);
+      });
+    });
+  </script>
+</body>
+</html>
